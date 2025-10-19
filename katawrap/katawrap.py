@@ -373,7 +373,7 @@ def cooked_sgf_prop(req):
     sgf_prop = req.get('sgfProp')
     if not sgf_prop:
         return {}
-    return {k: ','.join(v) for k, v in sgf_prop.items()}
+    return {k: ','.join(map(str, v)) for k, v in sgf_prop.items()}
 
 def next_move_etc(req, res):
     moves = req['moves']
