@@ -127,6 +127,8 @@ def update_record(record, analysis):
     prior = analysis.get('nextMoveHumanPrior')
     if prior is None:
         prior = analysis['nextMovePrior']
+    if prior < 0:  # illegal move
+        return
     log_policy = math.log(prior)
     record['log_likelihood'][profile] += log_policy
     record['moves'][profile] += 1
@@ -137,6 +139,8 @@ def print_result(result):
 
 def print_record(record):
     log_likelihood = record['log_likelihood']
+    if not log_likelihood:
+        return
     posterior = get_posterior(log_likelihood)
     estimated_rank = dict_argmax(log_likelihood)
     output_fields = fields_spec[by]['out']
